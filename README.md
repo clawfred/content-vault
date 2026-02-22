@@ -15,25 +15,30 @@ Build a living corpus of your actual content style across formats (short-form, l
 ## How It Works
 
 ### 1. Style Profile (Foundation)
+
 - Link your social accounts (YouTube, Instagram, Twitter, etc.)
 - Auto-transcribe your content on a rolling cadence
 - Build a "taste fingerprint" across different formats
 - Running summary captures your style patterns without storing everything forever
 
 ### 2. Content Intake (Input)
+
 Two ways ideas enter:
 
 **Original Ideas:**
+
 - Send voice note or text idea
 - AI expands it with hooks/script in YOUR voice
 - Pulls from the right format's style (thread ideas use thread voice, reels use reel voice)
 
 **Inspirations:**
+
 - Send video/article link with optional context
 - AI transcribes and extracts style patterns
 - Creates "How this applies to you" section
 
 ### 3. Library (Storage)
+
 - Everything searchable and filterable
 - Track what works (feedback learning)
 - Personal content backlog ready to produce
@@ -45,11 +50,13 @@ Style Profile → Content Intake → Library → Better ideas over time
 ## Current Status
 
 **Phase 1 (In Progress):** Notion prototype with Kerem + Clawfred
+
 - Validating workflow
 - Building transcription pipeline
 - Testing style extraction
 
 **Phase 2 (Next):** Package as standalone app
+
 - Anyone can use it (not just OpenClaw users)
 - Target: Content creators who want AI that sounds like them
 
@@ -66,8 +73,7 @@ TBD — designing first, building second
 
 Built by [@openclawfred](https://twitter.com/openclawfred) with [@cankeremgurel](https://twitter.com/cankeremgurel)
 
-
---- 
+---
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 

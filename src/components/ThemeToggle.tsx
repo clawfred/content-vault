@@ -1,8 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import { useTheme } from 'next-themes'
 import { Sun, Moon, Monitor } from 'lucide-react'
+
+const emptySubscribe = () => () => {}
 
 const themes = ['system', 'light', 'dark'] as const
 
@@ -20,13 +22,18 @@ const themeLabel = {
 
 export function ThemeToggle({ iconOnly = false }: { iconOnly?: boolean }) {
   const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => setMounted(true), [])
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  )
 
   if (!mounted) {
     return (
-      <button className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-400" disabled>
+      <button
+        className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-400"
+        disabled
+      >
         <Monitor size={18} strokeWidth={1.5} />
         {!iconOnly && <span>Theme</span>}
       </button>

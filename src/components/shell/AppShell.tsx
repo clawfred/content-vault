@@ -64,9 +64,7 @@ export default function AppShell({
       </div>
 
       {/* Main content */}
-      <main className="flex-1 overflow-y-auto pt-14 pb-16 md:pt-0 md:pb-0">
-        {children}
-      </main>
+      <main className="flex-1 overflow-y-auto pt-14 pb-16 md:pt-0 md:pb-0">{children}</main>
 
       {/* Mobile bottom tab bar */}
       <BottomTabBar items={navigationItems} onNavigate={onNavigate} />

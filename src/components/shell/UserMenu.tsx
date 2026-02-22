@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { LogOut } from 'lucide-react'
 
 interface UserMenuProps {
@@ -33,10 +34,13 @@ export function UserMenu({ user, collapsed = false, onLogout }: UserMenuProps) {
         {/* Avatar */}
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400">
           {user.avatarUrl ? (
-            <img
+            <Image
               src={user.avatarUrl}
               alt={user.name}
+              width={32}
+              height={32}
               className="h-8 w-8 rounded-full object-cover"
+              unoptimized
             />
           ) : (
             <span className="text-xs font-semibold">{getInitials(user.name)}</span>
