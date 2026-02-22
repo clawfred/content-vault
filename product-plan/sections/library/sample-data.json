@@ -1,0 +1,187 @@
+{
+  "_meta": {
+    "models": {
+      "ContentItem": "A piece of content in the library — an idea from a voice note, an inspiration from another creator's video, or an archive entry from your own past videos. Has a status tracking its production lifecycle.",
+      "Hook": "An opening line or angle for a content item, designed to grab attention. Multiple variations per item.",
+      "StyleNote": "A style observation extracted from content — pacing, phrases, delivery patterns, transitions."
+    },
+    "relationships": [
+      "Each ContentItem has many Hooks and StyleNotes",
+      "Each ContentItem belongs to one Category and can have many Tags",
+      "Inspiration-type items belong to a Creator",
+      "Each ContentItem has a Status: backlog → in_progress → confirmed → done"
+    ]
+  },
+  "categories": ["AI", "Crypto", "Building", "Career", "Marketing", "Mindset"],
+  "tags": ["short-form", "long-form", "demo-style", "tutorial", "story", "hot-take", "thread"],
+  "contentItems": [
+    {
+      "id": "ci_01",
+      "title": "Debugging Base Contracts Live",
+      "type": "idea",
+      "status": "backlog",
+      "category": "Building",
+      "tags": ["short-form", "demo-style"],
+      "creator": null,
+      "coreMessage": "Show the real debugging process for smart contracts on Base — raw, unedited, with mistakes included.",
+      "hooks": [
+        { "id": "h_01", "text": "I spent 3 hours debugging a contract that had one wrong semicolon. Here's the whole thing in 60 seconds.", "style": "pain-point" },
+        { "id": "h_02", "text": "Most devs won't show you their debugging process. I'm about to show you mine.", "style": "transparency" },
+        { "id": "h_03", "text": "This Base contract had a bug that cost me an entire Saturday. Watch me find it.", "style": "story" }
+      ],
+      "styleNotes": [],
+      "transcript": "Voice note: So I had this idea — what if I just screen record the next time I'm debugging a contract on Base? Like, the whole messy process. Not a tutorial where I pretend I know everything, but the actual thing. Me googling stuff, reading docs, getting frustrated, finding the fix. I think people would love that because nobody shows the real process.",
+      "howThisApplies": null,
+      "createdAt": "2026-02-18T09:15:00Z"
+    },
+    {
+      "id": "ci_02",
+      "title": "You Should Be Using the Latest AI Tooling",
+      "type": "inspiration",
+      "status": "in_progress",
+      "category": "AI",
+      "tags": ["short-form", "hot-take"],
+      "creator": "Baxate Carter",
+      "coreMessage": "Developers who don't adopt new AI tools immediately are falling behind faster than they realize.",
+      "hooks": [
+        { "id": "h_04", "text": "Everyone's using last year's AI. You're already behind.", "style": "provocative" },
+        { "id": "h_05", "text": "The gap between AI-native devs and everyone else is getting scary.", "style": "fear" },
+        { "id": "h_06", "text": "I switched my entire workflow to Claude Code last month. Here's what happened.", "style": "personal-result" }
+      ],
+      "styleNotes": [
+        { "id": "sn_01", "observation": "Opens with a bold, slightly confrontational statement — no warm-up" },
+        { "id": "sn_02", "observation": "Quick cuts every 2-3 seconds, keeps energy high" },
+        { "id": "sn_03", "observation": "Shows screen recordings of actual tool usage, not slides" },
+        { "id": "sn_04", "observation": "Ends with a direct call-to-action: 'Try it today, not next week'" }
+      ],
+      "transcript": "You should be using the latest AI tooling. I'm not talking about ChatGPT — everyone's using that. I'm talking about the stuff that came out this week. Cursor, Claude Code, Windsurf. If you're still writing code the way you were six months ago, you're already behind. And the gap is only getting wider. Here's what I mean — I used to spend forty minutes on a feature. Now it takes me eight. That's not an exaggeration. That's a 5x improvement. And the people who aren't using these tools? They're competing against people who are. Stop waiting. Try it today.",
+      "howThisApplies": "Kerem is already using Claude Code at Coinbase — could film a 'day in my life' showing the actual workflow. The confrontational hook style would work well for Kerem's audience of developers who are curious but haven't switched yet.",
+      "createdAt": "2026-02-15T14:30:00Z"
+    },
+    {
+      "id": "ci_03",
+      "title": "How I Ship Side Projects While Working Full-Time",
+      "type": "archive",
+      "status": "done",
+      "category": "Career",
+      "tags": ["long-form", "story"],
+      "creator": null,
+      "coreMessage": "A realistic framework for building side projects with limited time — no hustle-porn, just practical scheduling.",
+      "hooks": [
+        { "id": "h_07", "text": "I work full-time at Coinbase and ship side projects every month. Here's my system.", "style": "credibility" },
+        { "id": "h_08", "text": "5 hours a week. That's all I have for side projects. Here's how I make it count.", "style": "constraint" }
+      ],
+      "styleNotes": [
+        { "id": "sn_05", "observation": "Kerem uses a calm, conversational tone — no hype energy" },
+        { "id": "sn_06", "observation": "Lists are numbered and specific: 'Step 1, Step 2' — gives structure" },
+        { "id": "sn_07", "observation": "Personal anecdotes woven between tactical advice" },
+        { "id": "sn_08", "observation": "Closes with encouragement, not a hard sell" }
+      ],
+      "transcript": "So I get asked this a lot — how do you ship side projects when you have a full-time job? And the honest answer is, it's not that complicated. I work at Coinbase during the day. I have about five hours a week for side stuff. That's it. No late nights, no weekends grinding. Here's what I do. First, I pick projects that are small enough to ship in two to three weeks. Clawbet, Onchainsite, Speaking Coach — none of these took months. Second, I use AI for everything. Claude Code, Cursor — these tools cut my dev time in half. Third, I batch my work. Tuesday and Thursday nights, two hours each. Saturday morning, one hour. That's my schedule. I don't deviate. The key is consistency, not volume. Five focused hours beats twenty scattered ones every time.",
+      "howThisApplies": null,
+      "createdAt": "2026-02-10T11:00:00Z"
+    },
+    {
+      "id": "ci_04",
+      "title": "The Builder's Guide to Crypto Twitter",
+      "type": "idea",
+      "status": "backlog",
+      "category": "Crypto",
+      "tags": ["long-form", "tutorial"],
+      "creator": null,
+      "coreMessage": "How to build an authentic audience on Crypto Twitter as a developer — focus on shipping, not shilling.",
+      "hooks": [
+        { "id": "h_09", "text": "I grew to 5K followers on Crypto Twitter without shilling a single token. Here's the playbook.", "style": "anti-pattern" },
+        { "id": "h_10", "text": "Crypto Twitter rewards builders, not talkers. Here's proof.", "style": "thesis" },
+        { "id": "h_11", "text": "Every dev should be on Crypto Twitter. But most are doing it wrong.", "style": "correction" }
+      ],
+      "styleNotes": [],
+      "transcript": "Voice note: I want to do a long-form video about building on Crypto Twitter. Like, the actual strategy. Not the 'post 10 tweets a day' advice. Real stuff — what threads get engagement, how to share your builds without being annoying, when to reply vs quote tweet. I've been doing this for a while now and I feel like I have a good system. Could break it into sections: profile setup, content calendar, engagement strategy, and measuring results.",
+      "howThisApplies": null,
+      "createdAt": "2026-02-17T16:45:00Z"
+    },
+    {
+      "id": "ci_05",
+      "title": "Why Every Developer Needs a Personal Brand",
+      "type": "inspiration",
+      "status": "confirmed",
+      "category": "Marketing",
+      "tags": ["long-form", "story"],
+      "creator": "Greg Isenberg",
+      "coreMessage": "Personal branding isn't vanity — it's career insurance and deal flow for developers.",
+      "hooks": [
+        { "id": "h_12", "text": "Your GitHub profile is not a personal brand. Here's what is.", "style": "misconception" },
+        { "id": "h_13", "text": "The developers getting the best opportunities aren't the best coders. They're the best known.", "style": "uncomfortable-truth" }
+      ],
+      "styleNotes": [
+        { "id": "sn_09", "observation": "Greg uses a podcast/conversation format — feels like talking to a friend" },
+        { "id": "sn_10", "observation": "Lots of rhetorical questions: 'But here's the thing — why wouldn't you?'" },
+        { "id": "sn_11", "observation": "References specific dollar amounts and deal sizes for credibility" }
+      ],
+      "transcript": "Here's what I tell every developer I mentor. You need a personal brand. And I know what you're thinking — that's cringe, that's for influencers, I just want to code. But here's the thing. The developers who are getting the best job offers, the best consulting gigs, the best co-founder opportunities — they're not the best coders. They're the most visible ones. Your GitHub profile with three hundred stars is great. But it's not a brand. A brand is when someone in your industry thinks about a topic and your name comes up. That's what opens doors. And the beautiful thing is, as a developer, you have an unfair advantage. You can actually build things. Most content creators just talk. You can show.",
+      "howThisApplies": "Kerem is already building in public with Clawbet, Onchainsite, and Speaking Coach. Could reframe Greg's advice specifically for crypto/AI developers — 'Why Every Onchain Dev Needs a Personal Brand' — and use his own journey as the case study.",
+      "createdAt": "2026-02-12T08:20:00Z"
+    },
+    {
+      "id": "ci_06",
+      "title": "Building Onchain Apps with AI Agents",
+      "type": "idea",
+      "status": "in_progress",
+      "category": "AI",
+      "tags": ["short-form", "demo-style"],
+      "creator": null,
+      "coreMessage": "Demonstrate how AI agents can interact with smart contracts — a practical demo, not theory.",
+      "hooks": [
+        { "id": "h_14", "text": "I built an AI agent that deploys smart contracts. Watch it work.", "style": "show-don't-tell" },
+        { "id": "h_15", "text": "AI + crypto isn't hype anymore. I'll prove it in 60 seconds.", "style": "proof" }
+      ],
+      "styleNotes": [],
+      "transcript": "Voice note: Okay so I've been playing with this idea of connecting an AI agent to Base through the Coinbase Developer Platform. Like, what if I could just tell Claude 'deploy a token contract with these parameters' and it actually does it? I think I can build a quick demo and film it. Short-form, maybe 30-45 seconds. Just the terminal, the agent running, the contract going live. Boom. No explanation needed, just show it working.",
+      "howThisApplies": null,
+      "createdAt": "2026-02-20T10:30:00Z"
+    },
+    {
+      "id": "ci_07",
+      "title": "The 5-Minute Morning Routine for Developers",
+      "type": "inspiration",
+      "status": "backlog",
+      "category": "Mindset",
+      "tags": ["short-form"],
+      "creator": "RasMic",
+      "coreMessage": "A minimal morning routine that's actually sustainable for developers who hate morning routines.",
+      "hooks": [
+        { "id": "h_16", "text": "I hate morning routines. So I built one that takes 5 minutes.", "style": "relatable" },
+        { "id": "h_17", "text": "Every productivity guru tells you to wake up at 5am. That's terrible advice for developers.", "style": "contrarian" }
+      ],
+      "styleNotes": [
+        { "id": "sn_12", "observation": "RasMic talks directly to camera, no B-roll — feels raw and authentic" },
+        { "id": "sn_13", "observation": "Uses self-deprecating humor: 'I tried the 5am thing. I lasted two days.'" },
+        { "id": "sn_14", "observation": "Lists exactly three steps — never more, keeps it digestible" }
+      ],
+      "transcript": "Okay hear me out. Every morning routine video tells you to wake up at 5am, meditate for 30 minutes, journal, cold plunge, whatever. That's not realistic if you're a developer who was debugging until midnight. So here's my 5-minute version. Step one — open your notes app, write down the ONE thing you're building today. Not three things. One thing. Step two — open your calendar, block two hours for that thing. Step three — put your phone in another room. That's it. Five minutes. No cold plunge required.",
+      "howThisApplies": "Kerem could adapt this for the 'side project developer' angle — a 5-minute morning routine specifically for people who build after their day job. Replace 'what you're building today' with 'what you're shipping this week on your side project.'",
+      "createdAt": "2026-02-08T19:00:00Z"
+    },
+    {
+      "id": "ci_08",
+      "title": "Clawbet Launch Day Livestream",
+      "type": "archive",
+      "status": "done",
+      "category": "Building",
+      "tags": ["long-form"],
+      "creator": null,
+      "coreMessage": "Raw launch day footage showing the highs and lows of shipping a side project publicly.",
+      "hooks": [
+        { "id": "h_18", "text": "I launched Clawbet today. It almost broke. Here's everything that happened.", "style": "vulnerability" }
+      ],
+      "styleNotes": [
+        { "id": "sn_15", "observation": "Unscripted, stream-of-consciousness narration during real events" },
+        { "id": "sn_16", "observation": "Shows real metrics on screen — user count, errors, Slack alerts" },
+        { "id": "sn_17", "observation": "Emotional range: excitement at first user, panic at first bug, relief at fix" }
+      ],
+      "transcript": "Alright it's launch day for Clawbet. I'm going to document everything. It's 8am, I just pushed the final build to production. Tweeted it out. Now we wait. Okay first user just signed up — that's actually wild. Oh wait, there's an error in the console. Hold on. Okay it's a CORS issue, classic. Let me fix that real quick... Alright we're back. Four users now. This is actually working. I built this entire thing in two weekends using Claude Code. Two weekends. A year ago this would have taken me two months.",
+      "howThisApplies": null,
+      "createdAt": "2026-01-25T08:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "models": {
+      "IdeaDraft": "A draft idea being composed in the intake form. Contains the raw transcript from voice or text input, and optionally an AI-generated expansion.",
+      "AIExpansion": "An AI-generated expansion of an idea transcript — includes hook variations and a script outline. Can be regenerated with feedback.",
+      "InspirationEmbed": "A preview card generated from a pasted URL. For videos it shows a thumbnail; for tweets and articles it shows the text content directly — no transcription needed."
+    },
+    "relationships": [
+      "An IdeaDraft can have one AIExpansion (generated on demand)",
+      "An InspirationEmbed is generated from a pasted URL before submission",
+      "Both result in a ContentItem added to the Library on submit"
+    ]
+  },
+  "sampleIdeaDraft": {
+    "transcript": "So I've been playing with this idea of connecting an AI agent to Base through the Coinbase Developer Platform. Like, what if I could just tell Claude 'deploy a token contract with these parameters' and it actually does it? I think I can build a quick demo and film it. Short-form, maybe 30-45 seconds. Just the terminal, the agent running, the contract going live. Boom. No explanation needed, just show it working.",
+    "recordingDuration": 28
+  },
+  "sampleAIExpansion": {
+    "hooks": [
+      {
+        "text": "I built an AI agent that deploys smart contracts. Watch it work.",
+        "style": "show-don't-tell"
+      },
+      {
+        "text": "AI + crypto isn't hype anymore. I'll prove it in 60 seconds.",
+        "style": "proof"
+      },
+      {
+        "text": "What if you could deploy a contract just by asking Claude? I made it happen.",
+        "style": "curiosity"
+      }
+    ],
+    "outline": "1. Cold open: terminal on screen, type the prompt\n2. Show the agent processing the request (2-3 sec)\n3. Contract deploys live on Base — show the transaction hash\n4. Cut to the contract on Basescan — it's real\n5. End card: \"Built with Claude Code + CDP\"",
+    "formatRecommendation": "short-form",
+    "categoryRecommendation": "AI"
+  },
+  "sampleInspirationEmbed": {
+    "url": "https://www.instagram.com/reel/ABC123example/",
+    "creator": "Baxate Carter",
+    "title": "You Should Be Using the Latest AI Tooling",
+    "thumbnailUrl": "https://picsum.photos/seed/baxate/640/360",
+    "platform": "instagram",
+    "contentType": "video"
+  },
+  "sampleInspirationEmbed2": {
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "creator": "Greg Isenberg",
+    "title": "Why Every Developer Needs a Personal Brand in 2026",
+    "thumbnailUrl": "https://picsum.photos/seed/greg/640/360",
+    "platform": "youtube",
+    "contentType": "video"
+  },
+  "sampleTweetEmbed": {
+    "url": "https://x.com/naval/status/1234567890",
+    "creator": "Naval",
+    "title": "Tweet",
+    "platform": "twitter",
+    "contentType": "tweet",
+    "textContent": "How to get rich (without getting lucky):\n\nSeek wealth, not money or status. Wealth is having assets that earn while you sleep. Money is how we transfer time and wealth. Status is your place in the social hierarchy."
+  }
+}

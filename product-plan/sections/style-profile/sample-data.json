@@ -1,0 +1,322 @@
+{
+  "_meta": {
+    "models": {
+      "LinkedAccount": "A social media account connected by the user. The app auto-transcribes all content from this account on a rolling cadence. One per platform type unless the user has distinct content voices (e.g., YouTube long-form + YouTube Shorts count separately).",
+      "CorpusItem": "A single piece of transcribed content in the user's style corpus. Can be auto-captured from a linked account or manually uploaded. Manual uploads carry higher weight (2x) in the running summary.",
+      "StyleFingerprint": "An auto-generated style summary for a specific content format. Contains extracted patterns like opening styles, structure, tone, and recurring phrases. Updated on every sync.",
+      "FavoriteCreator": "A creator auto-populated from saved inspirations or manually added. Tracks the creator's platform, how many inspirations are saved, and their observed style patterns.",
+      "RecurringTheme": "An auto-detected topic pattern across the user's corpus and saved inspirations. Shows percentage breakdowns and highlights overlapping 'edge' areas."
+    },
+    "relationships": [
+      "A LinkedAccount produces many CorpusItems via auto-capture",
+      "CorpusItems are analyzed to build StyleFingerprints (one per content format)",
+      "FavoriteCreators are populated from inspiration ContentItems in the Library",
+      "RecurringThemes are derived from both CorpusItems and saved inspirations"
+    ]
+  },
+  "linkedAccounts": [
+    {
+      "id": "acc-1",
+      "platform": "youtube",
+      "profileUrl": "https://youtube.com/@kerembuilds",
+      "displayName": "kerembuilds",
+      "contentFormats": ["long-form", "short-form"],
+      "totalTranscribed": 70,
+      "lastSyncAt": "2026-02-21T17:00:00Z",
+      "syncStatus": "active",
+      "autoCaptureEnabled": true
+    },
+    {
+      "id": "acc-2",
+      "platform": "instagram",
+      "profileUrl": "https://instagram.com/kerembuilds",
+      "displayName": "kerembuilds",
+      "contentFormats": ["short-form"],
+      "totalTranscribed": 0,
+      "lastSyncAt": "2026-02-21T17:00:00Z",
+      "syncStatus": "active",
+      "autoCaptureEnabled": true,
+      "note": "Cross-posts from YouTube Shorts — skipped to avoid duplicates"
+    },
+    {
+      "id": "acc-3",
+      "platform": "twitter",
+      "profileUrl": "https://x.com/keremgurel",
+      "displayName": "keremgurel",
+      "contentFormats": ["tweet", "article"],
+      "totalTranscribed": 22,
+      "lastSyncAt": "2026-02-21T16:45:00Z",
+      "syncStatus": "active",
+      "autoCaptureEnabled": true
+    }
+  ],
+  "corpusStats": {
+    "total": 82,
+    "byFormat": {
+      "short-form": 47,
+      "long-form": 23,
+      "tweet": 12,
+      "article": 0
+    },
+    "lastSyncAt": "2026-02-21T17:00:00Z",
+    "syncHealth": "all_active"
+  },
+  "styleFingerprints": [
+    {
+      "format": "long-form",
+      "itemsAnalyzed": 23,
+      "lastUpdatedAt": "2026-02-21T17:00:00Z",
+      "openingPatterns": [
+        { "pattern": "Problem statement", "percentage": 80 },
+        { "pattern": "Personal story", "percentage": 15 },
+        { "pattern": "Demo-first", "percentage": 5 }
+      ],
+      "averageLength": "8-12 minutes",
+      "structure": "Problem → Walkthrough → Demo → Recap",
+      "topPhrases": [
+        "So here's what I did",
+        "Let me show you",
+        "The key thing is"
+      ],
+      "tone": "Direct, humble builder energy",
+      "notes": [
+        "Heavy screen recording (80% of runtime)",
+        "Admits mistakes openly",
+        "Rarely uses b-roll or flashy edits",
+        "Ends with takeaway, not CTA"
+      ]
+    },
+    {
+      "format": "short-form",
+      "itemsAnalyzed": 47,
+      "lastUpdatedAt": "2026-02-21T17:00:00Z",
+      "openingPatterns": [
+        { "pattern": "Contrarian statement", "percentage": 60 },
+        { "pattern": "Show-don't-tell hook", "percentage": 25 },
+        { "pattern": "Question to viewer", "percentage": 15 }
+      ],
+      "averageLength": "45-90 seconds",
+      "structure": "Hook → Quick setup → Demo → Punchline",
+      "topPhrases": [
+        "Most people don't know this",
+        "Watch what happens",
+        "Built this in 10 minutes"
+      ],
+      "tone": "Punchy, confident, no fluff",
+      "notes": [
+        "Almost always screen recordings",
+        "Face cam in first 3 seconds only",
+        "Fast cuts, no pauses",
+        "Text overlays for key points"
+      ]
+    },
+    {
+      "format": "tweet",
+      "itemsAnalyzed": 12,
+      "lastUpdatedAt": "2026-02-21T16:45:00Z",
+      "openingPatterns": [
+        { "pattern": "Bold claim", "percentage": 50 },
+        { "pattern": "Building in public update", "percentage": 30 },
+        { "pattern": "Hot take / opinion", "percentage": 20 }
+      ],
+      "averageLength": "1-3 tweets",
+      "structure": "Claim → Evidence/demo → Takeaway",
+      "topPhrases": [
+        "Just shipped",
+        "Here's what I learned",
+        "Unpopular opinion:"
+      ],
+      "tone": "Casual, direct, first-person",
+      "notes": [
+        "Threads for longer ideas, single tweets for quick takes",
+        "Often links to video content",
+        "Emoji usage: minimal, functional (not decorative)"
+      ]
+    },
+    {
+      "format": "article",
+      "itemsAnalyzed": 0,
+      "lastUpdatedAt": null,
+      "openingPatterns": [],
+      "averageLength": null,
+      "structure": null,
+      "topPhrases": [],
+      "tone": null,
+      "notes": []
+    }
+  ],
+  "corpusItems": [
+    {
+      "id": "ci-1",
+      "title": "Debugging Base Contracts with Claude Code",
+      "format": "short-form",
+      "platform": "youtube",
+      "sourceType": "auto",
+      "publishedAt": "2026-02-19T14:00:00Z",
+      "transcribedAt": "2026-02-19T15:12:00Z",
+      "duration": "1:23",
+      "transcript": "Most people debug smart contracts the hard way. They read through Solidity line by line, console log everything, and pray. Here's what I do instead. I just tell Claude — hey, this contract is reverting on the mint function, here's the error. And it reads the whole thing, finds the issue, and gives me the fix. Watch. Error was in the access control modifier. Fixed in 10 seconds. Stop debugging manually.",
+      "styleNotes": {
+        "hookType": "Contrarian",
+        "hookText": "Most people debug smart contracts the hard way.",
+        "structure": "30s setup, 40s demo, 13s wrap",
+        "tone": "Direct, punchy",
+        "notablePatterns": ["Screen recording only", "No face cam", "Fast cuts"]
+      }
+    },
+    {
+      "id": "ci-2",
+      "title": "You Should Be Using AI Agents for Onchain",
+      "format": "short-form",
+      "platform": "youtube",
+      "sourceType": "auto",
+      "publishedAt": "2026-02-17T10:00:00Z",
+      "transcribedAt": "2026-02-17T11:30:00Z",
+      "duration": "0:58",
+      "transcript": "If you're still manually deploying contracts, you're doing it wrong. I connected Claude to the Coinbase Developer Platform and now I just tell it what to deploy. Token contract? Done. NFT collection? Done. It reads the docs, writes the Solidity, deploys to Base, and gives me the transaction hash. All in under a minute. This is the future of building onchain.",
+      "styleNotes": {
+        "hookType": "Contrarian",
+        "hookText": "If you're still manually deploying contracts, you're doing it wrong.",
+        "structure": "Hook → claim → demo → closer",
+        "tone": "Confident, builder energy",
+        "notablePatterns": ["Terminal screen recording", "No editing", "Single take feel"]
+      }
+    },
+    {
+      "id": "ci-3",
+      "title": "Building My Content Pipeline with AI",
+      "format": "long-form",
+      "platform": "youtube",
+      "sourceType": "auto",
+      "publishedAt": "2026-02-10T12:00:00Z",
+      "transcribedAt": "2026-02-10T13:45:00Z",
+      "duration": "11:24",
+      "transcript": "So I've been trying to solve this problem for a while now — how do I consistently produce content without burning out? And I think I finally cracked it. Let me show you the system I built...",
+      "styleNotes": {
+        "hookType": "Problem statement",
+        "hookText": "So I've been trying to solve this problem for a while now",
+        "structure": "Problem → System overview → Screen walkthrough → Results → Takeaway",
+        "tone": "Conversational, humble, builder",
+        "notablePatterns": ["Face cam intro, then screen recording", "Admits trial and error", "12 minute runtime"]
+      }
+    },
+    {
+      "id": "ci-4",
+      "title": "Onchainsite Launch",
+      "format": "short-form",
+      "platform": "instagram",
+      "sourceType": "manual",
+      "publishedAt": "2025-08-15T09:00:00Z",
+      "transcribedAt": "2026-01-20T18:00:00Z",
+      "duration": "1:45",
+      "transcript": "6 months ago I had an idea. What if you could build an entire website that lives onchain? Not just a token, not just an NFT — an actual website. So I built it. It's called Onchainsite. You write your HTML, deploy it to Base, and it's there forever. No hosting, no servers, no monthly bills. Here's a demo...",
+      "styleNotes": {
+        "hookType": "Personal story",
+        "hookText": "6 months ago I had an idea.",
+        "structure": "Origin story → Problem → Solution reveal → Demo",
+        "tone": "Excited, genuine, proud of the work",
+        "notablePatterns": ["Narrative arc", "Great hook structure — user manually uploaded for this reason"]
+      }
+    },
+    {
+      "id": "ci-5",
+      "title": "Just shipped: AI agent that deploys smart contracts",
+      "format": "tweet",
+      "platform": "twitter",
+      "sourceType": "auto",
+      "publishedAt": "2026-02-18T20:30:00Z",
+      "transcribedAt": "2026-02-18T20:30:00Z",
+      "duration": null,
+      "transcript": "Just shipped: an AI agent that deploys smart contracts to Base.\n\nYou tell Claude what you want. It writes the Solidity, deploys it, and gives you the tx hash.\n\nNo templates. No boilerplate. Just describe it in English.\n\nDemo thread below 👇",
+      "styleNotes": {
+        "hookType": "Bold claim",
+        "hookText": "Just shipped: an AI agent that deploys smart contracts to Base.",
+        "structure": "Announcement → How it works → CTA",
+        "tone": "Casual, direct, building in public",
+        "notablePatterns": ["Thread format", "Minimal emoji", "Links to video"]
+      }
+    },
+    {
+      "id": "ci-6",
+      "title": "The best content strategy is shipping",
+      "format": "tweet",
+      "platform": "twitter",
+      "sourceType": "auto",
+      "publishedAt": "2026-02-15T14:00:00Z",
+      "transcribedAt": "2026-02-15T14:00:00Z",
+      "duration": null,
+      "transcript": "Unpopular opinion: the best content strategy is shipping.\n\nStop planning your content calendar. Stop optimizing thumbnails. Stop A/B testing hooks.\n\nJust build something cool and talk about it. The content writes itself.",
+      "styleNotes": {
+        "hookType": "Hot take",
+        "hookText": "Unpopular opinion: the best content strategy is shipping.",
+        "structure": "Take → Contrarian list → Punchline",
+        "tone": "Opinionated, confident",
+        "notablePatterns": ["No thread, single tweet", "Contrarian framing", "Builder ethos"]
+      }
+    }
+  ],
+  "favoriteCreators": [
+    {
+      "id": "fc-1",
+      "name": "Baxate Carter",
+      "platform": "instagram",
+      "inspirationCount": 8,
+      "topPatterns": [
+        "Contrarian hooks (calls out common mistakes)",
+        "Direct, punchy delivery",
+        "60-90 sec format"
+      ],
+      "recentInspiration": {
+        "title": "Personal Brand as Leverage",
+        "savedAt": "2026-02-18T10:00:00Z"
+      }
+    },
+    {
+      "id": "fc-2",
+      "name": "Greg Isenberg",
+      "platform": "youtube",
+      "inspirationCount": 5,
+      "topPatterns": [
+        "Long-form conversation format",
+        "Business idea breakdowns",
+        "Calm, analytical delivery"
+      ],
+      "recentInspiration": {
+        "title": "Why Every Developer Needs a Personal Brand in 2026",
+        "savedAt": "2026-02-12T15:00:00Z"
+      }
+    },
+    {
+      "id": "fc-3",
+      "name": "RasMic",
+      "platform": "youtube",
+      "inspirationCount": 3,
+      "topPatterns": [
+        "Tutorial-first approach",
+        "Friendly, approachable tone",
+        "Step-by-step screen recordings"
+      ],
+      "recentInspiration": {
+        "title": "Building a SaaS with AI in One Weekend",
+        "savedAt": "2026-02-05T08:00:00Z"
+      }
+    }
+  ],
+  "recurringThemes": {
+    "created": [
+      { "topic": "AI tooling", "percentage": 45 },
+      { "topic": "Crypto / onchain", "percentage": 30 },
+      { "topic": "Building in public", "percentage": 15 },
+      { "topic": "Career / engineering", "percentage": 10 }
+    ],
+    "savedInspirations": [
+      { "topic": "Content strategy", "percentage": 40 },
+      { "topic": "AI agents", "percentage": 35 },
+      { "topic": "Building in public", "percentage": 25 }
+    ],
+    "overlap": [
+      "AI agents + building in public",
+      "Onchain tooling"
+    ]
+  }
+}
