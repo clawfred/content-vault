@@ -2,7 +2,7 @@ export type ContentType = 'idea' | 'inspiration' | 'archive'
 
 export type ContentStatus = 'backlog' | 'in_progress' | 'confirmed' | 'done'
 
-export type Category = 'AI' | 'Crypto' | 'Building' | 'Career' | 'Marketing' | 'Mindset'
+export type Category = string
 
 export interface Hook {
   id: string
@@ -49,5 +49,8 @@ export interface LibraryFilters {
 
 export interface LibraryDetailProps {
   item: ContentItem
+  categories?: string[]
   onBack?: () => void
+  onUpdate?: (updates: Partial<ContentItem>) => Promise<void>
+  onDelete?: () => Promise<void>
 }

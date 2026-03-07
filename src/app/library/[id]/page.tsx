@@ -2,12 +2,22 @@
 
 import { useRouter, useParams } from 'next/navigation'
 import { LibraryDetail } from '@/components/library'
-import { contentItems } from '@/lib/sample-data'
+import { useVault } from '@/components/VaultProvider'
 
 export default function LibraryDetailPage() {
   const router = useRouter()
   const params = useParams<{ id: string }>()
-  const item = contentItems.find((i) => i.id === params.id)
+  const { data, loading, updateItem, deleteItem } = useVault()
+
+  if (loading || !data) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <div className="h-5 w-5 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent" />
+      </div>
+    )
+  }
+
+  const item = data.contentItems.find((i) => i.id === params.id)
 
   if (!item) {
     return (
@@ -25,5 +35,18 @@ export default function LibraryDetailPage() {
     )
   }
 
-  return <LibraryDetail item={item} onBack={() => router.push('/library')} />
+  return (
+    <LibraryDetail
+      item={item}
+      categories={data.categories}
+      onBack={() => router.push('/library')}
+      onUpdate={async (updates) => {
+        await updateItem(item.id, updates)
+      }}
+      onDelete={async () => {
+        await deleteItem(item.id)
+        router.push('/library')
+      }}
+    />
+  )
 }

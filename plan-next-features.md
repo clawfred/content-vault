@@ -13,6 +13,7 @@ Milestones 1–4 are complete: Shell, Library, Content Intake, and Style Profile
 **Why now:** The app is unusable beyond a demo — nothing saves. Every page reload resets to sample data. Until data persists, no other feature matters.
 
 **What to build:**
+
 - Add a lightweight local data store (localStorage or IndexedDB via a lib like Dexie)
 - Create a `src/lib/store.ts` data access layer with CRUD operations for ContentItems
 - Seed the store with sample data on first launch
@@ -29,6 +30,7 @@ Milestones 1–4 are complete: Shell, Library, Content Intake, and Style Profile
 **Why now:** It's the last planned section and it's a stub. Rounding it out completes the original product scope.
 
 **What to build:**
+
 - Category management: view, add, edit, delete custom categories
 - Tag management: same CRUD for tags
 - Profile section: display name, avatar placeholder
@@ -44,6 +46,7 @@ Milestones 1–4 are complete: Shell, Library, Content Intake, and Style Profile
 **Why now:** Users need to manage their content once it's in the library — edit titles, change status, delete items. The detail view is read-only.
 
 **What to build:**
+
 - Edit mode on LibraryDetail: inline editing of title, core message, category, tags, status
 - Delete item with confirmation dialog
 - Status workflow buttons (e.g., "Move to In Progress", "Mark Done")
@@ -58,6 +61,7 @@ Milestones 1–4 are complete: Shell, Library, Content Intake, and Style Profile
 **Why now:** There are detailed test specs in the product plan but zero tests. Before adding more complexity, lock in the existing behavior. The CI pipeline already has a test step placeholder.
 
 **What to build:**
+
 - Install Vitest + React Testing Library
 - Implement tests from `product-plan/sections/library/tests.md`
 - Implement tests from `product-plan/sections/content-intake/tests.md`
@@ -73,6 +77,7 @@ Milestones 1–4 are complete: Shell, Library, Content Intake, and Style Profile
 **Why now:** Voice input is a core differentiator ("voice note ideas") but the recorder UI is wired to a hardcoded string. Even a browser-native implementation would unlock real use.
 
 **What to build:**
+
 - Wire VoiceRecorder to the MediaRecorder API for actual audio capture
 - Integrate a transcription service (Whisper API, Deepgram, or browser SpeechRecognition as MVP)
 - Show transcription progress/loading state

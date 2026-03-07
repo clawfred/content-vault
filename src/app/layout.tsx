@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/ThemeProvider'
+import { VaultProvider } from '@/components/VaultProvider'
 import { ShellWrapper } from '@/components/ShellWrapper'
 import './globals.css'
 
@@ -32,7 +33,9 @@ export default function RootLayout({
     >
       <body className="antialiased">
         <ThemeProvider>
-          <ShellWrapper>{children}</ShellWrapper>
+          <VaultProvider>
+            <ShellWrapper>{children}</ShellWrapper>
+          </VaultProvider>
         </ThemeProvider>
       </body>
     </html>
